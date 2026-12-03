@@ -43,7 +43,7 @@
       });
       return rules.length;
     } catch (e) {
-      console.warn('[NarkhYab] DNR install failed', e);
+      console.warn('[NerkhYaab] DNR install failed', e);
       return 0;
     }
   };
