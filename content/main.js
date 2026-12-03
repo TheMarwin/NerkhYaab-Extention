@@ -5,9 +5,9 @@
  */
 (function () {
   'use strict';
-  if (window.__narkhyabMain) return;
+  if (window.__nerkhyaabMain) return;
   if (!(document.documentElement instanceof HTMLHtmlElement)) return;
-  window.__narkhyabMain = true;
+  window.__nerkhyaabMain = true;
 
   const NY = globalThis.NY;
   const UI = NY.ui;
