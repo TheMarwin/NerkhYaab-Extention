@@ -227,7 +227,7 @@
     panel.innerHTML = `
       <header class="ny-head" data-drag>
         <div class="ny-logo">${I.logo}</div>
-        <div class="ny-brand"><b><span>نرخ‌یاب هوشمند — Marwin</span></b><small>سازنده: محمد سیدمحمدی</small></div>
+        <div class="ny-brand"><b><span>نرخ‌یاب هوشمند — Marwin</span></b></div>
         <button class="ny-iconbtn" data-act="theme" title="تغییر تم">${S.theme === 'light' ? I.moon : I.sun}</button>
         <button class="ny-iconbtn" data-act="settings" title="تنظیمات">${I.gear}</button>
         <button class="ny-iconbtn" data-act="close" title="بستن (Esc)">${I.close}</button>
@@ -243,7 +243,7 @@
         <div data-sec="more"></div>
         <div data-sec="hist"></div>
       </div>
-      <footer class="ny-foot"><span>نسخه ${fa(NY.APP.version)} · سازنده: <b>محمد سیدمحمدی</b> · <a href="${esc(NY.APP.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></span><span><span class="ny-kbd">${NY.APP.shortcut}</span></span></footer>`;
+      <footer class="ny-foot"><span>نسخه ${fa(NY.APP.version)}<a href="${esc(NY.APP.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></span><span><span class="ny-kbd">${NY.APP.shortcut}</span></span></footer>`;
     layer.wrap.appendChild(panel);
     const head = panel.querySelector('[data-drag]');
     head.addEventListener('pointerdown', onDragStart);
