@@ -11,7 +11,7 @@
 :host { all: initial !important; }
 *, *::before, *::after { box-sizing: border-box; }
 .ny {
-  --font: "NarkhyabVazirmatn", "Vazirmatn", Vazirmatn, Tahoma, "Segoe UI", system-ui, sans-serif;
+  --font: "NerkhyaabVazirmatn", "Vazirmatn", Vazirmatn, Tahoma, "Segoe UI", system-ui, sans-serif;
   --bg: #0d0e12; --surface: #131418; --surface2: #1a1b21; --surface3: #22232b; --line: #2a2c35; --line2: #353844;
   --text: #e8eaed; --muted: #9aa0a6; --faint: #6b7079; --accent: #8ab4f8; --accent2: #c58af9;
   --good: #3ddc97; --bad: #ff6b6b; --warn: #ffc857; --chip: #1f2027; --chip-on: #2b2d38;
