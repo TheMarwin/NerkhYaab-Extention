@@ -91,7 +91,7 @@ importScripts('../shared/constants.js', '../shared/textkit.js', 'net.js', 'parse
       scheduleOffscreenClose();
       return (r && r.items) || [];
     } catch (e) {
-      console.warn('[NarkhYab] offscreen parse failed', e);
+      console.warn('[NerkhYaab] offscreen parse failed', e);
       return [];
     }
   };
