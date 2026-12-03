@@ -1,0 +1,74 @@
+/*!
+ * نرخ‌یاب هوشمند — استایل مشترک پاپ‌آپ و صفحه تنظیمات
+ * سازنده: محمد سیدمحمدی
+ */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/Vazirmatn-wght.woff2") format("woff2"),
+       url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --font: "Vazirmatn", Vazirmatn, Tahoma, "Segoe UI", system-ui, sans-serif;
+  --bg: #0d0e12; --surface: #131418; --surface2: #1a1b21; --surface3: #22232b; --line: #2a2c35; --line2: #353844;
+  --text: #e8eaed; --muted: #9aa0a6; --faint: #6b7079; --accent: #8ab4f8; --accent2: #c58af9;
+  --good: #3ddc97; --bad: #ff6b6b; --warn: #ffc857;
+  --grad: conic-gradient(from 0deg, #4f8cff 0deg, #8c6dff 70deg, #e26bd0 140deg, #ff8a65 200deg, #ffd166 250deg, #46d3a8 305deg, #4f8cff 360deg);
+  --grad-lin: linear-gradient(90deg, #4f8cff, #8c6dff, #e26bd0, #ff8a65);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f5f7fa; --surface: #ffffff; --surface2: #f4f6f9; --surface3: #eceff4; --line: #e3e6ec; --line2: #d3d8e0;
+  --text: #1d2026; --muted: #5f6672; --faint: #8b929c; --accent: #1a73e8; --accent2: #8e44d9;
+  --good: #0f9d58; --bad: #d93025; --warn: #b26a00;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 13px; line-height: 1.65; direction: rtl; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* استروک نئونی ۱.۵px چرخان (بدون Glow) */
+.ring { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r, 12px); background: transparent; }
+.ring::before { content: ""; position: absolute; z-index: -2; left: 50%; top: 50%; width: var(--ring-size, 300%); aspect-ratio: 1 / 1; background: var(--grad); transform: translate3d(-50%, -50%, 0) rotate(0turn); animation: rot var(--ring-speed, 3.6s) linear infinite; will-change: transform; backface-visibility: hidden; pointer-events: none; }
+.ring::after { content: ""; position: absolute; z-index: -1; inset: 1.5px; border-radius: calc(var(--r, 12px) - 1.5px); background: var(--ring-fill, var(--surface)); pointer-events: none; }
+.ring.idle::before { animation-duration: 7s; }
+@keyframes rot { to { transform: translate3d(-50%, -50%, 0) rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .ring::before { animation-duration: 14s; } }
+
+.logo { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--surface3); flex: none; }
+.logo img { width: 26px; height: 26px; }
+.title b { display: block; font-size: 16px; font-weight: 800; background: var(--grad-lin); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+.title small { display: block; color: var(--muted); font-size: 11.5px; }
+
+.btn { height: 40px; padding: 0 16px; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; color: var(--text); --r: 12px; --ring-fill: var(--surface3); }
+.btn:hover { text-decoration: none; }
+.btn:active { transform: scale(.97); }
+.btn.flat { background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; }
+.btn.flat:hover { border-color: var(--line2); }
+.btn.danger { color: var(--bad); }
+.btn.sm { height: 32px; padding: 0 12px; font-size: 12px; }
+.input { width: 100%; height: 40px; border-radius: 12px; border: 1px solid var(--line2); background: var(--surface2); padding: 0 12px; outline: none; }
+.input:focus { border-color: var(--accent); }
+select.input { padding: 0 10px; }
+
+/* سوئیچ */
+.switch { position: relative; width: 40px; height: 22px; flex: none; }
+.switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; z-index: 1; }
+.switch i { position: absolute; inset: 0; border-radius: 22px; background: var(--surface3); border: 1px solid var(--line2); transition: background .2s, border-color .2s; }
+.switch i::after { content: ""; position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); transition: transform .22s cubic-bezier(.2,.8,.2,1), background .2s; }
+.switch input:checked + i { background: var(--accent); border-color: var(--accent); }
+.switch input:checked + i::after { transform: translateX(-18px); background: #fff; }
+.switch input:focus-visible + i { outline: 2px solid var(--accent2); outline-offset: 2px; }
+
+.kbd { font-family: ui-monospace, Consolas, monospace; direction: ltr; display: inline-block; padding: 1px 7px; border: 1px solid var(--line2); border-radius: 7px; font-size: 11.5px; color: var(--text); background: var(--surface2); }
+.muted { color: var(--muted); }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px); opacity: 0; padding: 9px 16px; border-radius: 12px; background: var(--surface3); border: 1px solid var(--line2); transition: .28s cubic-bezier(.2,.8,.2,1); pointer-events: none; z-index: 10; }
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+.page-foot { max-width: 1100px; margin: 0 auto 24px; padding: 14px 24px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); }
+.page-foot a { direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; }

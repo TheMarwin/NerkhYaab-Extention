@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>نرخ‌یاب هوشمند</title>
+  <link rel="stylesheet" href="../shared/page.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="pop">
+    <header class="head">
+      <div class="logo"><img src="../icons/icon48.png" alt=""></div>
+      <div class="title"><b>نرخ‌یاب هوشمند — Marwin</b><small>سازنده: محمد سیدمحمدی</small></div>
+      <button class="icon" id="openOptions" title="تنظیمات">⚙</button>
+    </header>
+
+    <section class="status" id="status">
+      <div class="st-row"><span class="pulse"></span><span id="stText">در حال بررسی صفحه…</span></div>
+      <div class="prod" id="prod" hidden>
+        <img id="pImg" alt="">
+        <div>
+          <div class="p-title" id="pTitle"></div>
+          <div class="p-meta"><span id="pPrice"></span><span id="pCat"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <button class="btn ring main" id="openPanel"><span>✦</span><span>باز کردن پنجره مقایسه قیمت</span></button>
+
+    <form class="quick" id="quick">
+      <input class="input" id="q" placeholder="جستجوی سریع نام یا مدل کالا…" autocomplete="off">
+      <button class="btn flat" type="submit">جستجو</button>
+    </form>
+
+    <div class="opt">
+      <span>تشخیص خودکار صفحه محصول</span>
+      <label class="switch"><input type="checkbox" id="autoDetect"><i></i></label>
+    </div>
+    <div class="opt">
+      <span>تم تاریک (AI Studio)</span>
+      <label class="switch"><input type="checkbox" id="darkTheme"><i></i></label>
+    </div>
+
+    <footer class="foot">
+      <span>میانبر: <span class="kbd">Alt+Shift+M</span> · <a href="#" id="shortcuts">تغییر</a></span>
+      <span class="foot-links"><a href="https://github.com/TheMarwin/NerkhYaab-Extention" target="_blank" rel="noopener noreferrer">GitHub</a><span>·</span><span class="muted" id="ver"></span></span>
+    </footer>
+  </main>
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/textkit.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

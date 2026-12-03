@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تنظیمات افزونه نرخ‌یاب هوشمند - Marwin</title>
+  <link rel="stylesheet" href="../shared/page.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="side">
+      <div class="brand">
+        <div class="logo"><img src="../icons/icon48.png" alt=""></div>
+        <div class="title"><b>نرخ‌یاب هوشمند — Marwin</b><small>سازنده: محمد سیدمحمدی</small></div>
+      </div>
+      <nav>
+        <a href="#look">ظاهر</a>
+        <a href="#search">تشخیص و جستجو</a>
+        <a href="#stores">فروشگاه‌ها</a>
+        <a href="#mcp">اتصال iran-mcp</a>
+        <a href="#network">شبکه و Proxy</a>
+        <a href="#history">تاریخچه و پایش</a>
+        <a href="#about">درباره</a>
+      </nav>
+      <div class="side-foot">میانبر باز کردن پنجره: <span class="kbd">Alt+Shift+M</span></div>
+    </aside>
+
+    <main class="content">
+      <section class="card" id="look">
+        <h2>ظاهر</h2>
+        <div class="field">
+          <label>تم رابط کاربری</label>
+          <div class="choices" data-name="theme">
+            <label class="choice"><input type="radio" name="theme" value="dark"><span class="ch-prev dark"><i></i><i></i><i></i></span><b>تاریک (AI Studio)</b></label>
+            <label class="choice"><input type="radio" name="theme" value="light"><span class="ch-prev light"><i></i><i></i><i></i></span><b>روشن</b></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>محل دکمه روی صفحه محصول</label>
+          <div class="choices" data-name="buttonPosition">
+            <label class="choice"><input type="radio" name="buttonPosition" value="under-title"><span class="pos-prev"><em class="t"></em><em class="b under"></em><em class="img"></em></span><b>زیر نام محصول</b></label>
+            <label class="choice"><input type="radio" name="buttonPosition" value="beside-image"><span class="pos-prev"><em class="t"></em><em class="img"><em class="b side"></em></em></span><b>کنار تصویر محصول</b></label>
+            <label class="choice"><input type="radio" name="buttonPosition" value="floating"><span class="pos-prev"><em class="t"></em><em class="img"></em><em class="b float"></em></span><b>دکمه شناور پایین صفحه</b></label>
+          </div>
+        </div>
+        <div class="field row">
+          <div><label>واحد پول نمایش</label><small>همه قیمت‌ها پس از تبدیل صحیح ریال به تومان مقایسه می‌شوند.</small></div>
+          <select class="input w180" data-key="currency"><option value="toman">تومان</option><option value="rial">ریال</option></select>
+        </div>
+      </section>
+
+      <section class="card" id="search">
+        <h2>تشخیص و جستجو</h2>
+        <div class="field row"><div><label>تشخیص خودکار صفحه محصول</label><small>شناسایی با JSON-LD، OpenGraph، Microdata، API سایت‌های SPA و تحلیل DOM.</small></div><label class="switch"><input type="checkbox" data-key="autoDetect"><i></i></label></div>
+        <div class="field row"><div><label>فیلتر هوشمند دسته‌بندی</label><small>فقط فروشگاه‌های جامع + فروشگاه‌های تخصصی همان دسته جستجو می‌شوند.</small></div><label class="switch"><input type="checkbox" data-key="smartCategoryFilter"><i></i></label></div>
+        <div class="field row"><div><label>فیلتر هوشمند نام</label><small>حذف لوازم جانبی نامرتبط (قاب، کاور، گلس، محافظ، بند…) و پنهان کردن نتایج با تطابق ضعیف.</small></div><label class="switch"><input type="checkbox" data-key="smartNameFilter"><i></i></label></div>
+        <div class="field row"><div><label>حداکثر نتیجه از هر فروشگاه</label></div>
+          <select class="input w180" data-key="maxPerStore" data-num><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>16</option><option>20</option></select></div>
+      </section>
+
+      <section class="card" id="stores">
+        <h2>فروشگاه‌ها</h2>
+        <p class="muted">فروشگاه‌هایی که می‌خواهید در جستجو شرکت کنند را انتخاب کنید.</p>
+        <div id="storeGroups"></div>
+      </section>
+
+      <section class="card" id="mcp">
+        <h2>اتصال اختیاری به روتر iran-mcp <span class="badge">mcpfarsi.ir</span></h2>
+        <p class="muted">با کلید API، جستجو ابتدا از طریق <a href="https://mcpfarsi.ir" target="_blank" rel="noopener">mcpfarsi.ir</a> انجام می‌شود؛ در نبود کلید یا غیرفعال بودن ابزار یک فروشگاه، جستجوی مستقیم مرورگر به‌صورت خودکار اجرا می‌شود.</p>
+        <div class="field row"><div><label>استفاده از iran-mcp</label></div><label class="switch"><input type="checkbox" data-key="mcpEnabled"><i></i></label></div>
+        <div class="field">
+          <label for="mcpKey">کلید API</label>
+          <div class="inline">
+            <input class="input ltr" id="mcpKey" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+            <button class="btn flat sm" id="toggleKey" type="button">نمایش</button>
+          </div>
+          <div class="inline gap">
+            <button class="btn ring sm" id="saveKey" type="button">ذخیره کلید</button>
+            <button class="btn flat sm" id="testKey" type="button">آزمایش اتصال</button>
+            <button class="btn flat sm" id="resetTools" type="button">بازخوانی فهرست ابزارها</button>
+          </div>
+          <div class="result" id="mcpResult"></div>
+          <small>کلید فقط روی همین دستگاه (chrome.storage.local) ذخیره می‌شود و با Bearer به <span class="ltr-i">https://mcpfarsi.ir/api/v1</span> ارسال می‌شود.</small>
+        </div>
+      </section>
+
+      <section class="card" id="network">
+        <h2>شبکه و Proxy</h2>
+        <p class="muted">درخواست‌ها از Service Worker و بدون باز کردن تب ارسال می‌شوند؛ هدرهای Origin/Referer همان فروشگاه و Accept-Language: fa-IR با declarativeNetRequest جایگزین و کوکی‌های واقعی مرورگر ارسال می‌شوند.</p>
+        <div class="field">
+          <label for="proxyUrl">آدرس Proxy (اختیاری)</label>
+          <input class="input ltr" id="proxyUrl" data-key="proxyUrl" placeholder="https://my-proxy.example.com/fetch?url={url}" spellcheck="false">
+          <small>اگر <span class="ltr-i">{url}</span> در آدرس باشد با آدرس رمزگذاری‌شده جایگزین می‌شود؛ در غیر این صورت به انتهای آدرس اضافه می‌شود.</small>
+        </div>
+        <div class="field row"><div><label>زمان استفاده از Proxy</label></div>
+          <select class="input w180" data-key="proxyMode"><option value="fallback">فقط هنگام خطا</option><option value="always">همیشه</option></select></div>
+      </section>
+
+      <section class="card" id="history">
+        <h2>تاریخچه قیمت و پایش روزانه</h2>
+        <div class="field row"><div><label>پایش روزانه محصولات نشان‌شده</label><small>هر ۲۴ ساعت قیمت محصولات فهرست پایش در دیجی‌کالا و ترب بررسی و ثبت می‌شود.</small></div><label class="switch"><input type="checkbox" data-key="dailyMonitor"><i></i></label></div>
+        <div class="field row"><div><label>اعلان کاهش قیمت</label><small>اعلان هنگام کاهش ۳٪ یا بیشتر.</small></div><label class="switch"><input type="checkbox" data-key="notifyDrops"><i></i></label></div>
+        <div class="field">
+          <label>فهرست پایش</label>
+          <div id="watchList" class="watch"></div>
+          <div class="inline gap"><button class="btn flat sm" id="runMonitor" type="button">بررسی اکنون</button></div>
+        </div>
+        <div class="field row">
+          <div><label>کش تاریخچه قیمت</label><small id="histSize">—</small></div>
+          <button class="btn flat sm danger" id="clearHistory" type="button">پاک کردن کش تاریخچه قیمت</button>
+        </div>
+      </section>
+
+      <section class="card" id="about">
+        <h2>درباره</h2>
+        <div class="about">
+          <div class="logo big"><img src="../icons/icon128.png" alt=""></div>
+          <div>
+            <b class="grad">افزونه نرخ‌یاب هوشمند - Marwin</b>
+            <div>نسخه <span id="ver"></span></div>
+            <div>سازنده: <b>محمد سیدمحمدی</b></div>
+            <p class="muted">مقایسه هوشمند قیمت در فروشگاه‌های ایرانی با استخراج برند و کد مدل، تشخیص دسته، فیلتر لوازم جانبی، رنگ‌بندی و تاریخچه ۳۰ روزه.</p>
+            <div class="inline gap"><a class="btn ring sm" href="https://github.com/TheMarwin/NerkhYaab-Extention" target="_blank" rel="noopener noreferrer">صفحه گیت‌هاب پروژه</a><button class="btn flat sm" id="shortcuts" type="button">تغییر میانبر کیبورد</button><button class="btn flat sm" id="resetAll" type="button">بازگردانی تنظیمات پیش‌فرض</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="page-foot">
+    <span>افزونه نرخ‌یاب هوشمند - Marwin · سازنده: <b>محمد سیدمحمدی</b></span>
+    <a href="https://github.com/TheMarwin/NerkhYaab-Extention" target="_blank" rel="noopener noreferrer">https://github.com/TheMarwin/NerkhYaab-Extention</a>
+  </footer>
+  <div class="toast" id="toast"></div>
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/textkit.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
