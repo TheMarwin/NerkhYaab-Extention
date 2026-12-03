@@ -1,9 +1,8 @@
-# افزونه نرخ‌یاب هوشمند - Marwin
+# افزونه نرخ‌یاب هوشمند
 
 افزونه مرورگر کروم (بر پایه **Manifest V3**) برای مقایسه هوشمند، خودکار و لحظه‌ای قیمت محصولات در ۲۱ فروشگاه معتبر ایرانی، همراه با تشخیص دقیق برند و کد مدل، فیلتر رنگ‌بندی و نمایش تاریخچه قیمت ۳۰ روزه.
 
 - **سازنده:** محمد سیدمحمدی
-- **مخزن گیت‌هاب:** [https://github.com/TheMarwin/NerkhYaab-Extention](https://github.com/TheMarwin/NerkhYaab-Extention)
 - **نسخه:** `1.0.0`
 
 ---
@@ -59,10 +58,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\nerkhyab.ps1
 | :---: | :---: |
 | ![نمای تم تاریک](screenshots/panel-dark.png) | ![نمای تم روشن](screenshots/panel-light.png) |
 
-| پاپ‌آپ نوار ابزار | صفحه تنظیمات کامل |
-| :---: | :---: |
-| ![پاپ‌آپ سریع](screenshots/popup.png) | ![صفحه تنظیمات](screenshots/options.png) |
+### پاپ‌آپ نوار ابزار
+![پاپ‌آپ سریع](screenshots/popup.png)
 
+### صفحه تنظیمات کامل
+![صفحه تنظیمات](screenshots/options.png)
 ---
 
 ## میانبرها و دسترسی‌ها
@@ -80,4 +80,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\nerkhyab.ps1
 
 ---
 
-ساخته‌شده با ❤️ توسط **محمد سیدمحمدی** · [https://github.com/TheMarwin/NerkhYaab-Extention](https://github.com/TheMarwin/NerkhYaab-Extention)
+ساخته‌شده با ❤️ Marwin
