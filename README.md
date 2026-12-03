@@ -38,7 +38,7 @@
 
 1. در مرورگر به آدرس `chrome://extensions` بروید.
 2. گزینه **Developer mode** را فعال کنید.
-3. روی **Load unpacked** بزنید و پوشه **`narkhyab-smart`** (پوشه حاوی `manifest.json`) را انتخاب کنید.
+3. روی **Load unpacked** بزنید و پوشه **`NerkhYaab-Extention`** (پوشه حاوی `manifest.json`) را انتخاب کنید.
 4. اگر صفحه‌ای از قبل باز بوده، یک‌بار آن را تازه‌سازی (Refresh) کنید.
 
 ---
