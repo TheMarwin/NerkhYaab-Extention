@@ -1,5 +1,5 @@
 /*!
- * نرخ‌یاب هوشمند (NarkhYab Smart) — ثابت‌ها و پیکربندی مشترک
+ * نرخ‌یاب هوشمند (NerkhYaab Smart) — ثابت‌ها و پیکربندی مشترک
  * سازنده: محمد سیدمحمدی
  */
 (function (g) {
@@ -9,7 +9,7 @@
   NY.APP = Object.freeze({
     name: 'افزونه نرخ‌یاب هوشمند - Marwin',
     shortName: 'نرخ‌یاب هوشمند',
-    nameEn: 'NarkhYab Smart - Marwin',
+    nameEn: 'NerkhYaab Smart - Marwin',
     author: 'محمد سیدمحمدی',
     authorEn: 'Mohammad Seyedmohammadi',
     authorBrand: 'Marwin',
