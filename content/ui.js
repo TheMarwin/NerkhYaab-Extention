@@ -73,7 +73,7 @@
       }
       if (buf && buf.byteLength > 20000) {
         try {
-          const face = new FontFace('NarkhyabVazirmatn', buf, { weight: '100 900', style: 'normal', display: 'swap' });
+          const face = new FontFace('NerkhyaabVazirmatn', buf, { weight: '100 900', style: 'normal', display: 'swap' });
           await face.load();
           document.fonts.add(face);
           return;
@@ -81,7 +81,7 @@
       }
       try {
         const cdn = 'https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2';
-        const face = new FontFace('NarkhyabVazirmatn', `url("${cdn}") format("woff2")`, { weight: '100 900', style: 'normal', display: 'swap' });
+        const face = new FontFace('NerkhyaabVazirmatn', `url("${cdn}") format("woff2")`, { weight: '100 900', style: 'normal', display: 'swap' });
         await face.load();
         document.fonts.add(face);
       } catch (e4) { /* system fallback */ }
@@ -92,7 +92,7 @@
   /* ---------------- میزبان‌های Shadow DOM ---------------- */
   function makeHost(kind) {
     ensureFont();
-    const host = document.createElement('narkhyab-ui');
+    const host = document.createElement('nerkhyaab-ui');
     host.setAttribute('data-ny', kind);
     const css = kind === 'layer'
       ? 'all:initial;position:fixed;top:0;left:0;width:0;height:0;z-index:2147483646;display:block;contain:layout style;'
