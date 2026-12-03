@@ -34,16 +34,7 @@
 
 ---
 
-## راهنمای ساخت و نصب
-
-### ساخت با PowerShell
-
-~~~powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build-narkhyab.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File .\nerkhyab.ps1
-~~~
-
-### نصب در کروم (Chrome / Edge / Brave)
+## راهنمای نصب در کروم (Chrome / Edge / Brave)
 
 1. در مرورگر به آدرس `chrome://extensions` بروید.
 2. گزینه **Developer mode** را فعال کنید.
